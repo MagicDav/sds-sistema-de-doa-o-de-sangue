@@ -1,0 +1,151 @@
+/* Remove margens e espaçamentos padrão da página */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Slider ocupa 100% da tela */
+.slider-container {
+  position: relative;
+  height: 100vh;
+  /* altura total da tela */
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Slides */
+.slide {
+  display: flex;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  /* <-- troca de contain para cover */
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Overlay para escurecer a imagem e destacar o texto */
+.slide-overlay {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto */
+.slide-text {
+  color: white;
+  text-align: center;
+  max-width: 700px;
+  padding: 20px;
+  margin-top: 60px;
+  /* evita que o texto fique escondido atrás do header */
+}
+
+.slide-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.slide-text p {
+  font-size: 1.2rem;
+}
+
+/* Animação do texto */
+.slide-text {
+  color: white;
+  text-align: center;
+  max-width: 700px;
+  padding: 20px;
+  margin-top: 60px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.slide-text.animate {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Indicadores */
+.indicators {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.indicators span {
+  display: block;
+  height: 12px;
+  width: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.indicators span.active {
+  background: white;
+}
+
+/* Botões de navegação */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 30%;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.prev {
+  left: 15px;
+}
+
+.next {
+  right: 15px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .slide-text h2 {
+    font-size: 1.2rem;
+  }
+
+  .slide-text p {
+    font-size: 0.9rem;
+  }
+
+  .nav-btn {
+    font-size: 1rem;
+  }
+}

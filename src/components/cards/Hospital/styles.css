@@ -1,0 +1,86 @@
+.doadores-section {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+  margin: 100px auto;
+  max-width: 1500px;
+  /* mantém o conteúdo centralizado */
+}
+
+.doadores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  justify-content: center;
+  /* centraliza */
+  align-items: stretch;
+  /* força os cards a ficarem alinhados */
+}
+
+.doador-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+  text-align: center;
+  max-width: 300px;
+  /* limita o tamanho */
+  margin: 0 auto;
+  /* garante centralização */
+}
+
+
+.section-title {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.doador-card:hover {
+  transform: translateY(-5px);
+}
+
+.hospital-img {
+  width: 300px;
+  height: 150px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.doador-nome {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* ===== Fade-in on scroll ===== */
+.fade-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.fade-item.fade-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* acessibilidade: desliga animações se o usuário preferir menos movimento */
+@media (prefers-reduced-motion: reduce) {
+
+  .fade-item,
+  .doador-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,70 @@
+.partners-section {
+  padding: 60px 20px;
+  background: #c0392b;
+  text-align: center;
+}
+
+.partners-section h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  height: 180px;
+  overflow: hidden;
+  width: calc(8 * 100px + 7 * 20px); /* 8 imagens + espaços entre elas */
+}
+
+.carousel-item {
+  min-width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%; /* imagem redonda */
+  border: 1px solid #fff;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.arrow {
+  background: #b30000;
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 5px 12px;
+  margin: 0 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.arrow:hover {
+  background: #d10000;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .carousel-track {
+    width: calc(4 * 80px + 3 * 15px); /* mostra 4 por vez no mobile */
+    gap: 15px;
+  }
+
+  .carousel-item {
+    min-width: 80px;
+    height: 80px;
+  }
+}
